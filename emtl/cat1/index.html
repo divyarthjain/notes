@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMTL CAT-1 Prep</title>
+<style>
+:root{--bg:#14161a;--card:#1d2026;--ink:#e8e6e1;--muted:#9aa0a6;--acc:#4FC3F7;--good:#66BB6A;--warn:#FFCA28}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"Atkinson Hyperlegible",Helvetica,sans-serif;display:flex;height:100vh}
+nav{width:300px;min-width:300px;overflow:auto;padding:18px 14px;border-right:1px solid #2a2e35}
+h1{font-size:20px;margin:0 0 4px}nav .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+details{background:var(--card);border-radius:10px;margin-bottom:12px;padding:6px 10px}
+summary{cursor:pointer;font-weight:700;padding:6px 0;list-style:none}summary::-webkit-details-marker{display:none}
+summary .n{color:var(--muted);font-weight:400;font-size:13px;display:block}
+details[open] summary{color:var(--acc)}
+a.q{display:block;color:var(--ink);text-decoration:none;padding:7px 8px;border-radius:7px;font-size:14px}
+a.q:hover{background:#2a2f38}a.q.on{background:var(--acc);color:#000}
+a.q b{display:inline-block;min-width:42px;color:var(--warn)}a.q.on b{color:#000}
+.tip{color:var(--muted);font-size:12px;margin-top:14px}
+main{flex:1;display:flex}iframe{flex:1;border:0;background:#fff}
+</style></head><body>
+<nav>
+<a href="/" style="color:#9aa0a6;font-size:13px;text-decoration:none">← all notes</a><h1>EMTL CAT-1 Prep</h1><div class="sub">Assignment I · all 13 questions · tap a question</div>
+<details open><summary>1 · Transmission lines<span class="n">Q1 · Q6 · Q4 · Q2 · Q3 · Q5</span></summary>
+<div data-f="emtl_transmission_lines_q1_q6_q4_q2_q3_q5_lesson_v2.html">
+<a class="q" data-c="1"><b>Q1</b>Four line types</a>
+<a class="q" data-c="2"><b>Q6</b>Lossless line: Z0, v</a>
+<a class="q" data-c="3"><b>Q4a</b>Reflection coefficient Γ</a>
+<a class="q" data-c="4"><b>Q4b</b>VSWR and its link to Γ</a>
+<a class="q" data-c="5"><b>Q2</b>50 Ω, 100 Ω, 50 mW numerical</a>
+<a class="q" data-c="6"><b>Q3</b>Quarter-wave transformer</a>
+<a class="q" data-c="7"><b>Q5a</b>Derive input impedance</a>
+<a class="q" data-c="8"><b>Q5b</b>λ/6 numerical</a></div></details>
+<details><summary>2 · Waveguides<span class="n">Q8 · Q12 · Q9 · Q10</span></summary>
+<div data-f="emtl_waveguides_q8_q12_q9_q10_lesson_v6.html">
+<a class="q" data-c="1"><b>Q8</b>What a waveguide is, types</a>
+<a class="q" data-c="2"><b>Q8</b>Modes: TE, TM, m, n</a>
+<a class="q" data-c="3"><b>—</b>The cutoff formula</a>
+<a class="q" data-c="4"><b>Q8</b>Modes at 5 GHz</a>
+<a class="q" data-c="5"><b>Q12</b>Modes by wavelength</a>
+<a class="q" data-c="6"><b>Q9</b>TE02 → TE01 ratio</a>
+<a class="q" data-c="7"><b>Q10</b>Dielectric-filled guide</a></div></details>
+<details><summary>3 · Last three<span class="n">Q7 · Q13 · Q11</span></summary>
+<div data-f="emtl_last_three_q7_q13_q11_lesson_v1.html">
+<a class="q" data-c="1"><b>Q7</b>Three speeds, the idea</a>
+<a class="q" data-c="2"><b>Q7</b>Derive vp, λg, vg</a>
+<a class="q" data-c="3"><b>Q13</b>No TEM in a waveguide</a>
+<a class="q" data-c="4"><b>Q11</b>Line vs waveguide</a></div></details>
+<div class="tip">Progress saves inside each section. Study order: 1 → 2 → 3.</div>
+</nav>
+<main><iframe id="v" title="lesson"></iframe></main>
+<script>
+const v=document.getElementById('v');let n=0;
+function go(a){document.querySelectorAll('a.q').forEach(x=>x.classList.remove('on'));a.classList.add('on');
+ const f=a.parentElement.dataset.f;v.src=f+'?n='+(n++)+'#c'+a.dataset.c;
+ a.closest('details').open=true;localStorage.setItem('emtl-hub-last',f+'|'+a.dataset.c);}
+document.querySelectorAll('a.q').forEach(a=>a.addEventListener('click',()=>go(a)));
+const last=(localStorage.getItem('emtl-hub-last')||'').split('|');
+const start=[...document.querySelectorAll('a.q')].find(a=>a.parentElement.dataset.f===last[0]&&a.dataset.c===last[1])||document.querySelector('a.q');
+go(start);
+</script></body></html>
