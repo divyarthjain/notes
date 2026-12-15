@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI &amp; ML CAT-1 Prep</title>
+<style>
+:root{--bg:#14161a;--card:#1d2026;--ink:#e8e6e1;--muted:#9aa0a6;--acc:#4FC3F7;--good:#66BB6A;--warn:#FFCA28}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"Atkinson Hyperlegible",Helvetica,sans-serif;display:flex;height:100vh}
+nav{width:300px;min-width:300px;overflow:auto;padding:18px 14px;border-right:1px solid #2a2e35}
+h1{font-size:20px;margin:0 0 4px}nav .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+details{background:var(--card);border-radius:10px;margin-bottom:12px;padding:6px 10px}
+summary{cursor:pointer;font-weight:700;padding:6px 0;list-style:none}summary::-webkit-details-marker{display:none}
+summary .n{color:var(--muted);font-weight:400;font-size:13px;display:block}
+details[open] summary{color:var(--acc)}
+a.q{display:block;color:var(--ink);text-decoration:none;padding:7px 8px;border-radius:7px;font-size:14px}
+a.q:hover{background:#2a2f38}a.q.on{background:var(--acc);color:#000}
+a.q b{display:inline-block;min-width:42px;color:var(--warn)}a.q.on b{color:#000}
+.tip{color:var(--muted);font-size:12px;margin-top:14px}
+main{flex:1;display:flex}iframe{flex:1;border:0;background:#fff}
+</style></head><body>
+<nav>
+<a href="/" style="color:#9aa0a6;font-size:13px;text-decoration:none">← all notes</a>
+<h1>AI &amp; ML CAT-1 Prep</h1><div class="sub">CSA2001 · Modules 1–2 · tap a topic</div>
+<details open><summary>1 · Search (Q8)<span class="n">BFS · DFS · UCS · IDS · greedy · A*</span></summary>
+<div data-f="ai_search_for_cat_1_bfs_dfs_ucs_ids_greedy_and_a_q8_lesson_v3.html">
+<a class="q" data-c="1"><b>1</b>Writing a problem to search</a>
+<a class="q" data-c="2"><b>2</b>BFS vs DFS</a>
+<a class="q" data-c="3"><b>3</b>UCS and iterative deepening</a>
+<a class="q" data-c="4"><b>4</b>Heuristics, greedy trap</a>
+<a class="q" data-c="5"><b>Q8</b>A* trace</a>
+<a class="q" data-c="6"><b>Q8</b>Exam answer + comparison</a></div></details>
+<details><summary>2 · AI basics and agents<span class="n">Q1–Q7 theory · PEAS · environments</span></summary>
+<div data-f="ai_basics_for_cat_1_what_ai_is_agents_rationality_peas_envir_lesson_v1.html">
+<a class="q" data-c="1"><b>1</b>Four ways to define AI</a>
+<a class="q" data-c="2"><b>2</b>History and foundations</a>
+<a class="q" data-c="3"><b>3</b>What an agent is</a>
+<a class="q" data-c="4"><b>4</b>Rationality and PEAS</a>
+<a class="q" data-c="5"><b>5</b>Seven environment types</a>
+<a class="q" data-c="6"><b>6</b>Five agent types</a></div></details>
+<details><summary>3 · Logic, KR, Prolog<span class="n">Q9 · Q10 · Prolog lab</span></summary>
+<div data-f="knowledge_representation_for_cat_1_logic_chaining_semantic_n_lesson_v2.html">
+<a class="q" data-c="1"><b>1</b>Propositional logic</a>
+<a class="q" data-c="2"><b>2</b>Inference rules</a>
+<a class="q" data-c="3"><b>3</b>First-order logic, ∀ ∃</a>
+<a class="q" data-c="4"><b>Q9</b>Forward / backward chaining</a>
+<a class="q" data-c="5"><b>Q10</b>Semantic nets and frames</a>
+<a class="q" data-c="6"><b>6</b>Prolog</a></div></details>
+<details><summary>4 · Games and local search<span class="n">minimax · alpha-beta · hill climbing</span></summary>
+<div data-f="game_search_and_local_search_for_cat_1_minimax_alpha_beta_hi_lesson_v2.html">
+<a class="q" data-c="1"><b>1</b>Minimax</a>
+<a class="q" data-c="2"><b>2</b>Alpha-beta pruning</a>
+<a class="q" data-c="3"><b>3</b>Hill climbing</a>
+<a class="q" data-c="4"><b>4</b>Annealing, beam, GA</a></div></details>
+<details><summary>5 · Last-minute revision<span class="n">everything + Q1–Q10 on one page</span></summary>
+<div data-f="revision.html">
+<a class="q" data-c="0"><b>★</b>Read before the exam (~20 min)</a></div></details>
+<div class="tip">Progress saves inside each section. Study order: 1 → 2 → 3 → 4, revision last. Scope assumed from syllabus + Assignment 1.</div>
+</nav><main><iframe id="v" title="lesson"></iframe></main>
+<script>
+const v=document.getElementById('v');let n=0;
+function go(a){document.querySelectorAll('a.q').forEach(x=>x.classList.remove('on'));a.classList.add('on');
+ const f=a.parentElement.dataset.f;v.src=f+'?n='+(n++)+'#c'+a.dataset.c;
+ a.closest('details').open=true;localStorage.setItem('aiml-hub-last',f+'|'+a.dataset.c);}
+document.querySelectorAll('a.q').forEach(a=>a.addEventListener('click',()=>go(a)));
+const last=(localStorage.getItem('aiml-hub-last')||'').split('|');
+const start=[...document.querySelectorAll('a.q')].find(a=>a.parentElement.dataset.f===last[0]&&a.dataset.c===last[1])||document.querySelector('a.q');
+go(start);
+</script></body></html>

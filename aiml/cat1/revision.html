@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI &amp; ML CAT-1 · Last-minute revision</title>
+<style>
+:root{--bg:#14161a;--card:#1d2026;--line:#2a2e35;--ink:#e8e6e1;--muted:#9aa0a6;--acc:#4FC3F7;--good:#66BB6A;--warn:#FFCA28}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,Helvetica,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:28px;margin:0}.sub{color:var(--muted);margin:2px 0 18px}
+h2{font-size:14px;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin:24px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.c b.q{color:var(--warn)}.f{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:#fff}
+.ans{color:var(--good);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:6px}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#232730}
+.trap{color:#ff8a80}.y{color:var(--good)}.n{color:#ff8a80}
+</style></head><body><div class="wrap">
+<h1>AI &amp; ML CAT-1 · Last-minute revision</h1>
+<div class="sub">CSA2001 · Modules 1–2 (Intro to AI, agents, search, logic, Prolog) + all 10 Assignment 1 answers. Scope is assumed from the syllabus and the assignment. Read top to bottom once. ~20 min.</div>
+
+<h2>Write these first in the exam</h2>
+<div class="grid">
+<div class="c"><div class="f">A*: f(n) = g(n) + h(n)<br>g = cost so far · h = guess to goal<br>Greedy: f(n) = h(n) · UCS: f(n) = g(n)</div></div>
+<div class="c"><div class="f">Admissible: h(n) ≤ h*(n) (never overestimates)<br>Consistent: h(n) ≤ c(n, n') + h(n')</div></div>
+<div class="c"><div class="f">b = branching factor · d = depth of shallowest goal<br>m = max depth · l = depth limit · C* = optimal cost</div></div>
+<div class="c"><div class="f">PEAS = Performance, Environment,<br>Actuators, Sensors</div></div>
+<div class="c"><div class="f">Problem = initial state, actions,<br>transition model, goal test, path cost</div></div>
+<div class="c"><div class="f">∀x P(x) ⇒ Q(x)   (∀ goes with ⇒)<br>∃x P(x) ∧ Q(x)   (∃ goes with ∧)</div></div>
+</div>
+
+<h2>Module 1 · What AI is</h2>
+<table><tr><th></th><th>Humanly</th><th>Rationally</th></tr>
+<tr><td><b>Thinking</b></td><td>Cognitive modelling (copy how the brain works)</td><td>Laws of thought (logic, Aristotle's syllogisms)</td></tr>
+<tr><td><b>Acting</b></td><td>Turing test (1950): a judge can't tell machine from human. Needs NLP, knowledge representation, reasoning, learning (+ vision, robotics for the total test)</td><td><b>Rational agent</b>: does the right thing to get the best expected outcome. This is the approach the textbook uses.</td></tr></table>
+<div class="grid">
+<div class="c"><b>History (one line each)</b><br>1943 McCulloch–Pitts artificial neuron · 1950 Turing, "Computing Machinery and Intelligence" · <b>1956 Dartmouth workshop, McCarthy coins "Artificial Intelligence"</b> · 1958 LISP · 1966–73 reality check (ELIZA, early hype fails) · 1970s–80s expert systems (DENDRAL, MYCIN) · 1972 Prolog · 1986 backpropagation revival · 1997 Deep Blue beats Kasparov · 2012 deep learning (AlexNet) · 2016 AlphaGo · 2017 Transformer · 2022 ChatGPT.</div>
+<div class="c"><b>Foundations</b>: philosophy (logic, mind), mathematics (logic, probability, algorithms), economics (utility, decision theory), neuroscience, psychology, computer engineering, control theory and cybernetics, linguistics.<br><b>Future directions</b>: explainable AI, AI safety and ethics, robotics, healthcare, general-purpose models.</div>
+<div class="c"><b>Agent</b> = anything that <b>perceives</b> its environment through <b>sensors</b> and <b>acts</b> on it through <b>actuators</b>.<br><b>Percept sequence</b> = everything it has sensed so far.<br><b>Agent function</b> = maps percept sequence → action (the maths idea). <b>Agent program</b> = code that runs it.<br><span class="ans">Agent = architecture + program.</span></div>
+<div class="c"><b>Rationality</b> depends on 4 things: (1) performance measure, (2) prior knowledge of the environment, (3) actions it can do, (4) percept sequence so far.<br><span class="trap">Rational ≠ omniscient</span> (it maximises <i>expected</i> performance, it can't know the future). Rational ≠ perfect. A rational agent gathers information, learns and is <b>autonomous</b>.</div>
+</div>
+
+<h2>PEAS examples</h2>
+<table><tr><th>Agent</th><th>Performance</th><th>Environment</th><th>Actuators</th><th>Sensors</th></tr>
+<tr><td>Automated taxi</td><td>Safe, fast, legal, comfortable, max profit</td><td>Roads, traffic, pedestrians, customers</td><td>Steering, accelerator, brake, horn, display</td><td>Cameras, sonar, GPS, speedometer, odometer</td></tr>
+<tr><td>Medical diagnosis</td><td>Healthy patient, low cost</td><td>Patient, hospital, staff</td><td>Display questions, tests, diagnoses</td><td>Keyboard entry of symptoms, test results</td></tr>
+<tr><td>Vacuum cleaner</td><td>Clean floor, battery, time</td><td>Rooms, dirt, furniture</td><td>Wheels, brushes, suction</td><td>Dirt sensor, bump sensor, camera</td></tr>
+<tr><td>Delivery robot in a building (Q8)</td><td>Shortest path, no collisions</td><td>Corridors, rooms, people</td><td>Wheels, motors</td><td>Camera, LiDAR, wheel encoders</td></tr></table>
+
+<h2>Environment properties (7 pairs)</h2>
+<table><tr><th>Pair</th><th>Meaning</th></tr>
+<tr><td>Fully vs partially observable</td><td>Sensors see the whole state vs only part of it</td></tr>
+<tr><td>Single vs multi-agent</td><td>Alone (crossword) vs others (chess = competitive, taxi = partly cooperative)</td></tr>
+<tr><td>Deterministic vs stochastic</td><td>Next state fixed by current state + action vs random</td></tr>
+<tr><td>Episodic vs sequential</td><td>Each decision independent (spotting defects) vs now affects later (chess)</td></tr>
+<tr><td>Static vs dynamic</td><td>World waits while agent thinks vs changes (taxi). Semi-dynamic: score changes (chess with a clock)</td></tr>
+<tr><td>Discrete vs continuous</td><td>Finite distinct states (chess) vs smooth values (steering angle)</td></tr>
+<tr><td>Known vs unknown</td><td>Agent knows the rules (outcomes of actions) or not</td></tr></table>
+<table><tr><th>Task</th><th>Observable</th><th>Agents</th><th>Deterministic</th><th>Episodic</th><th>Static</th><th>Discrete</th></tr>
+<tr><td>Crossword</td><td>Fully</td><td>Single</td><td>Deterministic</td><td>Sequential</td><td>Static</td><td>Discrete</td></tr>
+<tr><td>Chess with clock</td><td>Fully</td><td>Multi</td><td>Deterministic</td><td>Sequential</td><td>Semi</td><td>Discrete</td></tr>
+<tr><td>Taxi driving</td><td>Partially</td><td>Multi</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Continuous</td></tr>
+<tr><td>Medical diagnosis</td><td>Partially</td><td>Single</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Continuous</td></tr>
+<tr><td>Image analysis</td><td>Fully</td><td>Single</td><td>Deterministic</td><td>Episodic</td><td>Semi</td><td>Continuous</td></tr></table>
+
+<h2>Five agent types (draw the boxes)</h2>
+<div class="grid">
+<div class="c"><b>1. Simple reflex</b>: condition–action rules on the <i>current</i> percept only. "If dirty then suck." Works only if fully observable. Can loop forever.</div>
+<div class="c"><b>2. Model-based reflex</b>: keeps an <b>internal state</b> using a model of how the world changes and what its actions do. Handles partial observability.</div>
+<div class="c"><b>3. Goal-based</b>: has a <b>goal</b>, uses search/planning to pick actions that reach it. Flexible: change the goal, behaviour changes.</div>
+<div class="c"><b>4. Utility-based</b>: a <b>utility function</b> scores how good each state is (fast, safe, cheap). Picks max expected utility. Handles trade-offs.</div>
+<div class="c"><b>5. Learning agent</b>: 4 parts. <b>Performance element</b> (picks actions), <b>critic</b> (feedback vs a standard), <b>learning element</b> (improves), <b>problem generator</b> (suggests new things to try).</div>
+<div class="c"><b>Problem-solving agent</b> (a goal-based agent): <span class="ans">formulate goal → formulate problem → search → execute</span>. Works with atomic states. Example: route from Arad to Bucharest; 8-puzzle; vacuum world (2 rooms → 2 × 2² = 8 states).</div>
+</div>
+
+<h2>Module 2 · Search algorithms (R&amp;N table)</h2>
+<table><tr><th>Algorithm</th><th>Picks next</th><th>Complete?</th><th>Optimal?</th><th>Time</th><th>Space</th></tr>
+<tr><td>BFS</td><td>Shallowest (queue, FIFO)</td><td class="y">Yes (b finite)</td><td class="y">Yes if all step costs equal</td><td>O(b^d)</td><td>O(b^d)</td></tr>
+<tr><td>Uniform cost</td><td>Lowest g(n)</td><td class="y">Yes (costs ≥ ε &gt; 0)</td><td class="y">Yes</td><td>O(b^(1+⌊C*/ε⌋))</td><td>same</td></tr>
+<tr><td>DFS</td><td>Deepest (stack, LIFO)</td><td class="n">No (infinite paths, loops)</td><td class="n">No</td><td>O(b^m)</td><td><b>O(bm)</b></td></tr>
+<tr><td>Depth-limited</td><td>DFS, stop at depth l</td><td class="n">No (if l &lt; d)</td><td class="n">No</td><td>O(b^l)</td><td>O(bl)</td></tr>
+<tr><td>Iterative deepening</td><td>DLS with l = 0, 1, 2, …</td><td class="y">Yes</td><td class="y">Yes if costs equal</td><td>O(b^d)</td><td><b>O(bd)</b></td></tr>
+<tr><td>Bidirectional</td><td>From start and goal, meet in middle</td><td class="y">Yes (BFS both ways)</td><td class="y">Yes if costs equal</td><td>O(b^(d/2))</td><td>O(b^(d/2))</td></tr>
+<tr><td>Greedy best-first</td><td>Lowest h(n)</td><td class="n">No (can loop)</td><td class="n">No</td><td>O(b^m)</td><td>O(b^m)</td></tr>
+<tr><td>A*</td><td>Lowest g(n) + h(n)</td><td class="y">Yes</td><td class="y">Yes if h admissible (tree) / consistent (graph)</td><td>Exponential</td><td>Keeps all nodes (its weak point)</td></tr></table>
+<div class="grid">
+<div class="c"><b>Uninformed</b> (blind) = only the problem definition, no idea where the goal is. <b>Informed</b> (heuristic) = uses h(n), a guess of the distance to the goal.<br>IDS is the <b>best uninformed</b> choice when the space is big and depth unknown: BFS's completeness with DFS's memory. Example, b = 10, d = 3: BFS generates 1110 nodes, IDS 1230 (only ~11% more).</div>
+<div class="c"><b>8-puzzle heuristics</b>: h1 = number of misplaced tiles, h2 = sum of Manhattan distances. Both admissible. h2 ≥ h1, so <b>h2 dominates</b> and expands fewer nodes.<br><b>Route finding</b>: h = straight-line distance (admissible: a straight line is never longer than a road).</div>
+</div>
+
+<h2>Worked trace (same building graph as the lesson) · start S, goal G</h2>
+<div class="grid">
+<div class="c"><div class="f">Edges: S–A 2, S–B 5, A–C 4, A–D 7,<br>B–D 2, C–G 6, D–G 3<br>h: S 5, A 3, B 4, C 2, D 3, G 0</div>h is admissible and consistent (checked in Python).</div>
+<div class="c">BFS expands S A B C D G → path S-A-C-G, <b>cost 12</b> (fewest edges, not cheapest).<br>Greedy expands S A C G → S-A-C-G, <b>cost 12</b> <span class="trap">(fooled by small h)</span>.<br>UCS expands S A B C D G → S-B-D-G, <b>cost 10</b>.<br>A* expands S A C B D G → <span class="ans">S-B-D-G, cost 10 (optimal)</span>.</div>
+</div>
+<table><tr><th>A* step</th><th>Expand</th><th>Frontier after (node: g + h = f)</th></tr>
+<tr><td>1</td><td>S (g=0)</td><td>A: 2+3=5 · B: 5+4=9</td></tr>
+<tr><td>2</td><td>A (f=5)</td><td>C: 6+2=8 · B: 9 · D: 9+3=12</td></tr>
+<tr><td>3</td><td>C (f=8)</td><td>B: 9 · D: 12 · G: 12+0=12</td></tr>
+<tr><td>4</td><td>B (f=9)</td><td>D: 7+3=10 (cheaper route to D) · G: 12</td></tr>
+<tr><td>5</td><td>D (f=10)</td><td>G: 10+0=10 · G: 12</td></tr>
+<tr><td>6</td><td>G (f=10)</td><td><span class="ans">Goal popped → stop. Path S-B-D-G, cost 10.</span> <span class="trap">Stop when the goal is popped, not when it is first seen (G was seen at 12 in step 3).</span></td></tr></table>
+
+<h2>Adversarial and local search</h2>
+<div class="grid">
+<div class="c"><b>Minimax</b>: MAX picks the max child, MIN picks the min, values back up from the leaves. Complete (finite tree), optimal vs an optimal opponent. Time O(b^m), space O(bm).<br>Example: leaves [3,12,8] [2,4,6] [14,5,2] → MIN values 3, 2, 2 → <span class="ans">root = 3</span>.</div>
+<div class="c"><b>Alpha–beta pruning</b>: α = best value MAX can force so far, β = best for MIN. <b>Prune when α ≥ β.</b> Same answer as minimax, less work. Best case (perfect order) O(b^(m/2)), so it can search twice as deep.<br>Same tree: after the first MIN node α = 3. Second MIN node sees 2 → β = 2 ≤ 3 → <span class="ans">prune 4 and 6</span>.</div>
+<div class="c"><b>Hill climbing</b>: move to the best neighbour, stop when none is better. Problems: <b>local maxima, ridges, plateaus</b>. Fixes: random restart, sideways moves, stochastic hill climbing. Uses tiny memory.</div>
+<div class="c"><b>Simulated annealing</b>: sometimes accept a worse move with probability e^(ΔE/T). T (temperature) starts high and slowly drops, so it escapes local maxima early. <b>Local beam</b>: keep k states. <b>Genetic algorithm</b>: population, fitness, selection, crossover, mutation.</div>
+</div>
+
+<h2>Knowledge representation, logic, Prolog</h2>
+<div class="grid">
+<div class="c"><b>Propositional logic</b>: symbols (P, Q) that are true/false; connectives ¬ ∧ ∨ ⇒ ⇔.<br><span class="trap">P ⇒ Q is false only when P true and Q false.</span> P ⇔ Q true when both match.<br><b>Valid</b> (tautology) = true in every model. <b>Satisfiable</b> = true in some model. <b>Unsatisfiable</b> = never true.</div>
+<div class="c"><b>Inference rules</b>: Modus ponens (P ⇒ Q, P ⊢ Q). And-elimination (P ∧ Q ⊢ P). Resolution (P ∨ Q, ¬Q ∨ R ⊢ P ∨ R), needs CNF.<br>Equivalences: P ⇒ Q ≡ ¬P ∨ Q · De Morgan ¬(P ∧ Q) ≡ ¬P ∨ ¬Q · contrapositive P ⇒ Q ≡ ¬Q ⇒ ¬P.</div>
+<div class="c"><b>First-order logic</b>: objects, relations, functions; constants (John), variables (x), predicates (Brother(x,y)), functions (FatherOf(x)), quantifiers ∀ ∃. More expressive than propositional.<br>"All kings are persons": ∀x King(x) ⇒ Person(x).<br>"Some student is smart": ∃x Student(x) ∧ Smart(x).<br>"Not everyone likes ice cream": ¬∀x Likes(x, IceCream) ≡ ∃x ¬Likes(x, IceCream).</div>
+<div class="c"><b>Forward chaining</b>: data-driven. Start from facts, fire rules, add new facts until the goal appears.<br><b>Backward chaining</b>: goal-driven. Start from the goal, find rules that conclude it, prove their conditions. Prolog uses backward chaining.<br><b>KR methods</b>: logic, production (IF–THEN) rules, semantic networks, frames. Good KR: representational adequacy, inferential adequacy, inferential efficiency, acquisitional efficiency.</div>
+<div class="c"><b>Prolog basics</b><div class="f">parent(tom, bob).            % fact<br>grandparent(X,Z) :- parent(X,Y), parent(Y,Z).<br>?- grandparent(tom, Who).    % query</div><b>:-</b> = if · <b>,</b> = and · <b>;</b> = or · Variables start <b>Uppercase</b>, constants lowercase. Prolog answers by <b>unification</b> (match terms by binding variables) + <b>backtracking</b> (try the next rule on failure).</div>
+<div class="c"><b>Prolog lab topics</b><div class="f">ancestor(X,Y) :- parent(X,Y).<br>ancestor(X,Y) :- parent(X,Z), ancestor(Z,Y).<br>len([],0).<br>len([_|T],N) :- len(T,M), N is M+1.</div><b>!</b> (cut) stops backtracking past it · <b>fail</b> forces failure · <b>is</b> does arithmetic · [H|T] splits a list · assert/retract change the database.</div>
+</div>
+
+<h2>Assignment 1 · all 10 answers (short)</h2>
+<div class="grid">
+<div class="c"><b class="q">Q1</b> Advantages and disadvantages of AI. <span class="ans">+</span> automation, works 24/7, fast on big data, fewer errors, helps medicine/transport. <span class="trap">−</span> job loss, high cost, bias from data, privacy, over-dependence, misuse (deepfakes).</div>
+<div class="c"><b class="q">Q2</b> Human vs AI: creativity (original vs recombines patterns), learning (few examples vs lots of data), reasoning (common sense vs strong logic, weak common sense), decisions (judgement and ethics, slower vs fast and consistent, only as good as data). Write it as a 3-column table.</div>
+<div class="c"><b class="q">Q3</b> AI and jobs: replaces routine jobs (data entry, basic support, assembly), creates new ones (data scientist, ML engineer, AI ethics), changes most jobs (humans + AI tools). Needs reskilling and continuous learning.</div>
+<div class="c"><b class="q">Q4</b> Healthcare: scan analysis (X-ray, MRI), early detection, drug discovery, personalised treatment, robotic surgery. Education: personalised learning, auto-grading, intelligent tutors, translation, accessibility.</div>
+<div class="c"><b class="q">Q5</b> Cybersecurity: anomaly detection on network traffic, phishing/spam filters, malware detection, real-time response, fraud detection, biometric access. Risk: attackers use AI too.</div>
+<div class="c"><b class="q">Q6</b> Pollution system: IoT sensors (PM2.5, CO₂, NOx) → ML model predicts levels and finds sources → automatic action (reroute traffic, signal timing, alert factories, warn citizens). Draw it as a block diagram.</div>
+<div class="c"><b class="q">Q7</b> Threat or opportunity: <span class="ans">mainly opportunity if used responsibly</span>. Benefits (health, productivity, safety) vs threats (jobs, bias, privacy, misuse) reduced by regulation, transparency, human oversight, ethical design.</div>
+<div class="c"><b class="q">Q8</b> Robot shortest path: <span class="ans">A*</span>. Rooms = nodes, corridors = weighted edges. f(n) = g(n) + h(n), h = straight-line distance (admissible). Complete, optimal, faster than BFS/Dijkstra because h guides it. Show the trace table above.</div>
+<div class="c"><b class="q">Q9</b> Rule-based diagnosis: knowledge base of IF–THEN rules (IF fever ∧ cough ∧ breathing difficulty THEN suspect pneumonia) + facts (symptoms). Inference engine matches facts to rules using forward or backward chaining. Benefits: organised, easy to update, can explain its reasoning.</div>
+<div class="c"><b class="q">Q10</b> Shopping recommender: <span class="ans">semantic network</span> (User –bought→ Product, Product –belongs to→ Category, Product –has→ Brand/Price/Rating, User –likes→ Category) + rules (IF bought phone THEN recommend covers; IF likes category ∧ rating &gt; 4 THEN recommend; similar users → share recommendations).</div>
+</div>
+
+<h2>Extras (if the paper goes into Module 3)</h2>
+<div class="grid">
+<div class="c"><b>Probability axioms</b>: 0 ≤ P(A) ≤ 1 · P(sample space) = 1 · P(A ∪ B) = P(A) + P(B) for disjoint A, B. Conditional: P(A|B) = P(A ∩ B)/P(B). Bayes: P(A|B) = P(B|A)P(A)/P(B).</div>
+<div class="c"><b>ML types</b>: supervised (labelled data: classification, regression), unsupervised (no labels: clustering), reinforcement (reward signal: agent learns by trial and error).</div>
+</div>
+<div class="sub" style="margin-top:24px">Search and minimax numbers checked in Python (aiml-search/check.py). Eat before you go. Water.</div>
+</div></body></html>
