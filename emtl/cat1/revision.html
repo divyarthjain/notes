@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMTL CAT-1 · Last-minute revision</title>
+<style>
+:root{--bg:#14161a;--card:#1d2026;--line:#2a2e35;--ink:#e8e6e1;--muted:#9aa0a6;--acc:#4FC3F7;--good:#66BB6A;--warn:#FFCA28}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,Helvetica,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:28px;margin:0}.sub{color:var(--muted);margin:2px 0 18px}
+h2{font-size:14px;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin:22px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.c b.q{color:var(--warn)}.f{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:#fff}
+.ans{color:var(--good);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}th{background:#232730}
+.trap{color:#ff8a80}
+</style></head><body><div class="wrap">
+<a href="/" style="color:#9aa0a6;font-size:13px;text-decoration:none">← all notes</a><h1>EMTL CAT-1 · Last-minute revision</h1>
+<div class="sub">All 13 Assignment I answers + the formulas behind them. Read top to bottom once. ~15 min.</div>
+
+<h2>Formula strip (write these first in the exam)</h2>
+<div class="grid">
+<div class="c"><div class="f">Z0 = √(L/C)   v = 1/√(LC) = fλ<br>β = 2π/λ   βl in degrees = 360°·l/λ</div></div>
+<div class="c"><div class="f">Γ = (ZL − Z0)/(ZL + Z0)<br>S = (1+|Γ|)/(1−|Γ|)   |Γ| = (S−1)/(S+1)</div></div>
+<div class="c"><div class="f">Zin = Z0 (ZL + jZ0 tanβl)/(Z0 + jZL tanβl)<br>λ/4: Zin = Z0²/ZL   λ/2: Zin = ZL</div></div>
+<div class="c"><div class="f">fc = (c/2)√((m/a)² + (n/b)²)<br>λc = 2/√((m/a)² + (n/b)²)   propagates if f &gt; fc</div></div>
+<div class="c"><div class="f">k = √(1 − (fc/f)²)<br>vp = c/k   vg = c·k   λg = λ/k   vp·vg = c²</div></div>
+<div class="c"><div class="f">Filled guide: c → c/√εr (fc drops by √εr)<br>TE: m or n may be 0 · TM: m, n ≥ 1</div></div>
+</div>
+
+<h2>Transmission lines</h2>
+<div class="grid">
+<div class="c"><b class="q">Q1</b> Types of line: <span class="ans">two-wire, coaxial, parallel-plate, microstrip</span>. Draw each cross-section. Coax = shielded, two-wire = cheap/balanced, microstrip = on PCB.</div>
+<div class="c"><b class="q">Q6</b> Lossless means <span class="ans">R = G = 0</span>. L = 0.25 µH/m, C = 100 pF/m → <span class="ans">Z0 = 50 Ω, v = 2×10⁸ m/s</span>.</div>
+<div class="c"><b class="q">Q4</b> Derive Γ: at the load V = V⁺ + V⁻, I = (V⁺ − V⁻)/Z0, V/I = ZL → <span class="ans">Γ = V⁻/V⁺ = (ZL−Z0)/(ZL+Z0)</span>. VSWR S = Vmax/Vmin = (1+|Γ|)/(1−|Γ|). Matched: Γ = 0, S = 1. Open: Γ = +1. Short: Γ = −1.</div>
+<div class="c"><b class="q">Q2</b> Z0 = 50, ZL = 100, P = 50 mW → <span class="ans">Γ = 1/3, S = 2, Vmax = 2.236 V, Vmin = 1.118 V (rms), Zmax = 100 Ω, Zmin = 25 Ω</span>. Zmax = S·Z0, Zmin = Z0/S.</div>
+<div class="c"><b class="q">Q3</b> λ/4 transformer, 75 Ω to 300 Ω: <span class="ans">Z0' = √(75 × 300) = 150 Ω</span>, length λ/4.</div>
+<div class="c"><b class="q">Q5</b> Derive Zin from V(z) = V⁺(e^(−jβz) + Γe^(jβz)). Numerical, Z0 = 50, ZL = 120, l = λ/6 (βl = 60°): <span class="ans">Zin = 26.26 − j22.55 Ω, S = 2.4</span>.</div>
+</div>
+
+<h2>Waveguides</h2>
+<div class="grid">
+<div class="c"><b class="q">Q8</b> a = 4 cm, b = 3 cm, f = 5 GHz: TE10 fc = 3.75 GHz, TE01 fc = 5.0 GHz. <span class="ans">Only TE10 propagates</span>. <span class="trap">Trap: TE01 is exactly at cutoff, so it does not propagate.</span></div>
+<div class="c"><b class="q">Q12</b> a = 8 cm, b = 4 cm. At λ0 = 10 cm: <span class="ans">only TE10</span> (λc = 16). At λ0 = 5 cm: <span class="ans">TE10, TE20, TE01, TE11, TM11, TE21, TM21, TE30</span> (all λc &gt; 5 cm).</div>
+<div class="c"><b class="q">Q9</b> fc ∝ n, so TE02 cutoff 12 GHz gives <span class="ans">TE01 cutoff = 12/2 = 6 GHz</span>.</div>
+<div class="c"><b class="q">Q10</b> Dielectric-filled guide: <span class="ans">fc = 1.667 GHz</span>. <span class="trap">The paper gives no operating f, so write vp, vg, λg as formulas with k = √(1−(fc/f)²).</span></div>
+<div class="c"><b class="q">Q7</b> Ray zig-zags at angle θ: <span class="ans">vg = c cos θ</span> (energy), <span class="ans">vp = c / cos θ</span> (pattern), cos θ = √(1−(fc/f)²), so <span class="ans">vp·vg = c²</span>, λg = λ/cos θ.</div>
+<div class="c"><b class="q">Q13</b> No TEM in a hollow guide: TEM needs Hz = 0, so H lines form loops in the cross-section. Ampère says a loop needs current through it: either conduction current (no centre conductor) or displacement current (needs Ez, but TEM has Ez = 0). <span class="ans">Both are zero, so TEM is impossible.</span> One conductor = no TEM.</div>
+</div>
+
+<h2>Q11 · Transmission line vs waveguide</h2>
+<table><tr><th></th><th>Transmission line</th><th>Waveguide</th></tr>
+<tr><td>Conductors</td><td>2 or more</td><td>1 (hollow pipe)</td></tr>
+<tr><td>Mode</td><td>TEM</td><td>TE / TM only</td></tr>
+<tr><td>Frequency</td><td>From 0 Hz (DC works)</td><td>Only above cutoff fc (high-pass)</td></tr>
+<tr><td>Loss at microwave</td><td>Higher</td><td>Lower</td></tr>
+<tr><td>Power handling</td><td>Lower</td><td>Higher</td></tr>
+<tr><td>Size</td><td>Small, flexible</td><td>Bulky, rigid</td></tr></table>
+
+<h2>Extras (if the paper goes off-assignment)</h2>
+<div class="grid">
+<div class="c"><b>Propagation constant</b> <span class="f">γ = √((R+jωL)(G+jωC)) = α + jβ</span>. α = loss (Np/m), β = phase (rad/m).</div>
+<div class="c"><b>Distortionless</b> (Heaviside) <span class="f">R/L = G/C</span> → α = √(RG), β = ω√(LC), Z0 = √(L/C). Shrinks evenly, keeps shape.</div>
+<div class="c"><b>Open / short</b> <span class="f">Zsc = jZ0 tanβl, Zoc = −jZ0 cotβl, Z0 = √(Zsc·Zoc)</span>. λ/8: short → +jZ0, open → −jZ0. Example 2000 Ω and 250 Ω → Z0 = 707.1 Ω.</div>
+<div class="c"><b>Stub matching</b> Move d from the load until y = 1 + jb, then add a shorted stub with −jb. tanβd = ±√zL. 100 Ω load on 600 Ω line: d = 0.0617λ, s = 0.4275λ (or d = 0.4383λ, s = 0.0725λ).</div>
+<div class="c"><b>Smith chart</b> Centre = matched, right = open, left = short, top = inductive. Move <b>clockwise toward the generator</b>; λ/2 = one full turn.</div>
+<div class="c"><b>Parallel plate</b> TEM has fc = 0. TEn/TMn: <span class="f">fc = n·v/(2d)</span>. Air, d = 1 cm → 15 GHz. Two plates = two conductors, so TEM is allowed (unlike Q13).</div>
+</div>
+<div class="sub" style="margin-top:24px">All numbers checked in Python. Eat something and drink water before you leave.</div>
+</div></body></html>
